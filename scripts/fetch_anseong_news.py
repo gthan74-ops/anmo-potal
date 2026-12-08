@@ -533,6 +533,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="안성 공식 사이트 소식 수집 → data/feed.json")
     ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "data" / "feed.json"))
     ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 수집 결과만 검증")
+    ap.add_argument("--force", action="store_true", help="내용이 같아도 feed.json을 다시 씀")
     args = ap.parse_args()
 
     started = datetime.now(KST)
@@ -558,6 +559,15 @@ def main() -> int:
     else:
         out_path = Path(args.out)
         out_path.parent.mkdir(parents=True, exist_ok=True)
+        # 소식 목록이 그대로면 파일을 건드리지 않는다(불필요한 커밋 방지).
+        if out_path.exists() and not args.force:
+            try:
+                previous = json.loads(out_path.read_text(encoding="utf-8"))
+                if previous.get("items") == payload["items"]:
+                    log("== 변경된 소식이 없어 feed.json을 그대로 둡니다.")
+                    return 0
+            except Exception:
+                pass
         out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         log(f"== 저장 완료: {out_path}")
 
