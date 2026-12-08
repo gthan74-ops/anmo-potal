@@ -14,6 +14,8 @@
 | `scripts/fetch_anseong_news.py` | 안성시 공식 사이트 수집기 (표준 라이브러리만 사용) |
 | `.github/workflows/update-news.yml` | 매일 09:00 / 15:00 (KST) 자동 수집 · 커밋 |
 
+> 배포 브랜치: GitHub Pages는 이 저장소의 **`gh-pages` 브랜치(/(root))** 를 서비스합니다. `main`의 내용을 그대로 올려 두었고, 수집 워크플로우는 `main` 커밋 후 `gh-pages`로도 미러링합니다. (저장소 Settings → Pages에서 Source를 `main`으로 바꾸면 미러링 단계는 지워도 됩니다.)
+
 ## 소식 수집원 (모두 안성시 공식 페이지만 사용)
 
 1. 안성시청 보도자료 — `/portal/saeol/newsList.do`

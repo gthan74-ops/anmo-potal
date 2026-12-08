@@ -1690,16 +1690,21 @@
     }
 
     // 썸네일 이미지가 없는 자동 수집 카드용 그래픽
+    const CAT_EMOJI = { '시정·혜택': '🏛️', '일자리·교육': '🎓', '문화·관광': '🎭', '교통·로컬': '🚌' };
+
     function makeCatThumb(c) {
       const [a, b] = CAT_COLORS[c.cat] || ['#1E4D3B', '#3B8C66'];
       const gid = 'tg' + String(c.id).replace(/[^a-zA-Z0-9_-]/g, '');
+      const emoji = CAT_EMOJI[c.cat] || c.icon || '📌';
+      const source = String(c.source || '').replace(/^안성시청\s*/, '');
       return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(c.cat || '안성 소식')}">
           <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${a}"/><stop offset="100%" stop-color="${b}"/></linearGradient></defs>
           <rect width="400" height="300" fill="url(#${gid})"/>
           <circle cx="338" cy="56" r="82" fill="#FFFFFF" opacity="0.09"/>
           <circle cx="58" cy="256" r="96" fill="#FFFFFF" opacity="0.07"/>
-          <text x="200" y="150" text-anchor="middle" font-size="82">${escapeHtml(c.icon || '📌')}</text>
-          <text x="200" y="212" text-anchor="middle" fill="#FFFFFF" opacity="0.92" font-size="23" font-weight="700" font-family="sans-serif">${escapeHtml(formatDateText(c.date || ''))}</text>
+          <text x="200" y="140" text-anchor="middle" font-size="70">${escapeHtml(emoji)}</text>
+          <text x="200" y="196" text-anchor="middle" fill="#FFFFFF" opacity="0.96" font-size="22" font-weight="800" font-family="sans-serif">${escapeHtml(source)}</text>
+          <text x="200" y="228" text-anchor="middle" fill="#FFFFFF" opacity="0.72" font-size="17" font-weight="600" font-family="sans-serif">${escapeHtml(formatDateText(c.date || ''))}</text>
         </svg>`;
     }
 
