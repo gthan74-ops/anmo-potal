@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>안모닷컴 · 안성의 모든 것</title>
+  <meta name="description" content="안성의 모든 것, 안모닷컴. 안성시청 보도자료·고시공고·평생학습·안성맞춤아트홀 소식을 매일 자동으로 모아 보여 드립니다.">
+  <meta property="og:title" content="안모닷컴 · 안성의 모든 것">
+  <meta property="og:description" content="안성시 공식 소식 자동 수집 + 공공포털 20곳 + 생활정보를 한 화면에.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1E4D3B">
+  <style>
+    :root {
+      --bg: #F3F6FA;
+      --surface: #FFFFFF;
+      --surface-soft: #EEF2F7;
+      --surface-ai: #EAF8F1;
+      --text: #151B26;
+      --text-muted: #647084;
+      --line: #E2E8F0;
+      --brand: #03A94D;
+      --brand-deep: #028A3E;
+      --navy: #14243E;
+      --blue: #2563EB;
+      --danger: #DC2626;
+      --shadow: 0 2px 12px rgba(20, 36, 62, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0F141D;
+        --surface: #18202D;
+        --surface-soft: #212B3B;
+        --surface-ai: #112A20;
+        --text: #F1F5F9;
+        --text-muted: #94A3B8;
+        --line: #283447;
+        --brand: #10B981;
+        --brand-deep: #34D399;
+        --navy: #E2E8F0;
+        --blue: #60A5FA;
+        --danger: #F87171;
+        --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 16px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    /* 1. 포털 헤더 & AI 검색 */
+    .portal-header {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-main-row {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+      font-size: 26px;
+      color: var(--brand);
+      margin: 0;
+      letter-spacing: -0.4px;
+      white-space: nowrap;
+      line-height: 1.05;
+    }
+
+    .brand-full {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .brand-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--brand-deep);
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
+    .brand-tagline::before {
+      content: 'AI';
+      display: inline-block;
+      background: var(--surface-ai);
+      color: var(--brand-deep);
+      border: 1px solid var(--brand);
+      border-radius: 5px;
+      padding: 0 5px;
+      font-size: 9.5px;
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .weather-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-soft);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 2px solid var(--brand);
+      border-radius: 999px;
+      padding: 4px 5px 4px 16px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 14.5px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .search-bar input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .clear-btn {
+      display: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      padding: 4px 6px;
+      cursor: pointer;
+    }
+
+    .clear-btn.visible {
+      display: inline-block;
+    }
+
+    .ai-submit {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .q-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 9px 4px;
+      border-radius: 12px;
+      border: none;
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .q-item.active {
+      background: var(--surface-ai);
+      color: var(--brand-deep);
+    }
+
+    .q-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .q-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* AI 답변 패널 */
+    .ai-panel {
+      display: none;
+      background: var(--surface-ai);
+      border: 1.5px solid var(--brand);
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .ai-panel.open {
+      display: block;
+    }
+
+    .ai-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .ai-badge {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--brand-deep);
+    }
+
+    .ai-close {
+      border: none;
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ai-answer {
+      font-size: 13.5px;
+      line-height: 1.6;
+      white-space: pre-line;
+      margin-bottom: 12px;
+    }
+
+    .ai-more-btn {
+      display: inline-block;
+      background: var(--brand);
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* 2. 네이버식 2열 썸네일 피드 */
+    .section-card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sec-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .feed-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .feed-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .feed-card {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .thumb-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 18px 10px 8px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .source-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #151B26;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    .save-mini {
+      border: none;
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .save-mini.saved {
+      background: #F59E0B;
+      color: #fff;
+    }
+
+    .feed-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .feed-meta {
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .feed-updated {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .modal-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: -4px 0 10px;
+    }
+
+    /* 상세 보기 모달 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 29, 0.58);
+      z-index: 100;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      margin-bottom: env(safe-area-inset-bottom);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .modal-source {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--brand-deep);
+      background: var(--surface-ai);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .modal-close {
+      border: none;
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.4;
+      margin: 0 0 10px;
+    }
+
+    .modal-body {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      white-space: pre-line;
+      margin: 0 0 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .static-link {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      flex: 1;
+      min-width: 130px;
+    }
+
+    .static-link.active {
+      display: inline-flex;
+    }
+
+    .static-link.primary {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .static-link.secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    /* 3. 하단 2열 보조 위젯 */
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 740px) {
+      .sub-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .pill-switch {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .pill-switch::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .focus-box {
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .focus-route {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .focus-times {
+      font-size: 12.5px;
+      color: var(--brand-deep);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .focus-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .w-action {
+      border: none;
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .post-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .post-drawer.open {
+      display: flex;
+    }
+
+    .post-drawer input,
+    .post-drawer select,
+    .post-drawer textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .post-submit {
+      align-self: flex-end;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .compact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compact-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .row-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--blue);
+      background: var(--surface-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
+    .like-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .like-btn.liked {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* 4. 하단 아지트 안성 소개 */
+    .azit-footer {
+      margin-top: 18px;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+
+    .footer-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+      max-width: 540px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-btn {
+      display: inline-block;
+      background: var(--surface-soft);
+      color: var(--text);
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-meta a {
+      color: var(--text-muted);
+    }
+
+    /* 5. 포털 홈 대시보드 스트립 & 자주 쓰는 공식 포털 */
+    .dash-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .dash-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .dash-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 12px;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .dash-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .dash-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--brand-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dash-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shortcut-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .shortcut-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+
+    .shortcut-title {
+      font-size: 13px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .shortcut-more {
+      border: none;
+      background: transparent;
+      color: var(--brand-deep);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+      font-family: inherit;
+    }
+
+    .shortcut-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .shortcut-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-soft);
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* 6. 분야 필터 & 공공포털 디렉토리 */
+    .cat-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .cat-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .cat-pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .cat-pill.active {
+        color: #0F141D;
+      }
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .portal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 13px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .portal-item.hidden {
+      display: none;
+    }
+
+    .portal-info {
+      min-width: 0;
+    }
+
+    .portal-cat-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--brand-deep);
+      background: var(--surface-ai);
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .portal-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      margin: 0 0 2px;
+    }
+
+    .portal-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .portal-go {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .ai-portal-links {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .ai-portal-btn {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--brand);
+      color: var(--brand-deep);
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .ai-portal-btn.active {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 7. 피드 페이지네이션 (1 2 3 4) */
+    .feed-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .page-btn {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .page-btn.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="portal-header">
+      <div class="top-row">
+        <div class="title-wrap">
+          <div class="brand-main-row">
+            <h1 class="brand-logo">안모닷컴</h1>
+            <span class="brand-full">안성의 모든 것</span>
+          </div>
+          <span class="brand-tagline">AI 기반 지역 포털 서비스</span>
+        </div>
+        <button id="weatherPill" class="weather-pill" type="button" onclick="quickSearch('오늘 공도읍 날씨와 미세먼지 알려줘')">
+          🌤️ 공도 날씨
+        </button>
+      </div>
+
+      <form class="search-bar" onsubmit="handleSearch(event)">
+        <input id="searchInput" type="search" placeholder="안성 정보 AI 검색 (예: 공도 강남 막차, 심야약국)" oninput="toggleClear()">
+        <button id="clearBtn" class="clear-btn" type="button" onclick="clearSearch()" aria-label="지우기">✕</button>
+        <button class="ai-submit" type="submit">AI 검색</button>
+      </form>
+
+      <div class="quick-grid" role="navigation" aria-label="빠른 메뉴">
+        <button class="q-item active" type="button" onclick="filterPortal('home', this)">
+          <span class="q-icon">🏠</span>
+          <span class="q-label">포털 홈</span>
+        </button>
+        <button class="q-item" type="button" onclick="filterPortal('traffic', this)">
+          <span class="q-icon">🚌</span>
+          <span class="q-label">버스·막차</span>
+        </button>
+        <button id="menuFeed" class="q-item" type="button" onclick="filterPortal('feed', this)">
+          <span class="q-icon">📰</span>
+          <span class="q-label">안성소식</span>
+        </button>
+        <button id="menuPortals" class="q-item" type="button" onclick="filterPortal('portals', this)">
+          <span class="q-icon">🏛️</span>
+          <span class="q-label">공공포털</span>
+        </button>
+        <button class="q-item" type="button" onclick="quickSearch('이번 주 안성 축제나 아이랑 갈 곳 추천', this)">
+          <span class="q-icon">🎡</span>
+          <span class="q-label">축제·문화</span>
+        </button>
+        <button class="q-item" type="button" onclick="quickSearch('안성사랑카드랑 안성온시민 혜택 알려줘', this)">
+          <span class="q-icon">💳</span>
+          <span class="q-label">지역화폐</span>
+        </button>
+        <button class="q-item" type="button" onclick="filterPortal('community', this)">
+          <span class="q-icon">💬</span>
+          <span class="q-label">동네제보</span>
+        </button>
+        <button class="q-item" type="button" onclick="filterPortal('saved', this)">
+          <span class="q-icon">⭐</span>
+          <span class="q-label">스크랩</span>
+        </button>
+      </div>
+    </header>
+
+    <section id="aiPanel" class="ai-panel" aria-live="polite">
+      <div class="ai-head">
+        <span class="ai-badge">🤖 안모 AI 로컬 답변</span>
+        <button class="ai-close" type="button" onclick="closeAiPanel()">닫기</button>
+      </div>
+      <div id="aiAnswer" class="ai-answer"></div>
+      <div class="ai-portal-links">
+        <a data-portal-link="main" class="ai-portal-btn" href="https://www.anseong.go.kr/main.do">안성시청 대표포털 ↗</a>
+        <a data-portal-link="dashboard" class="ai-portal-btn" href="https://www.anseong.go.kr/dashboard/index.html">안성맞춤 대시보드 ↗</a>
+        <a data-portal-link="on" class="ai-portal-btn" href="https://on.anseong.go.kr/main/web/index">안성온시민 ↗</a>
+        <a data-portal-link="map" class="ai-portal-btn" href="https://www.anseong.go.kr/map/main.do">안성e지도 ↗</a>
+        <a data-portal-link="council" class="ai-portal-btn" href="https://anseongcl.go.kr/kr/bill.do">안성시의회 ↗</a>
+        <a data-portal-link="findjob" class="ai-portal-btn" href="https://www.anseong.go.kr/findjob/main.do">안성시 일자리센터 ↗</a>
+        <a data-portal-link="edu" class="ai-portal-btn" href="https://www.anseong.go.kr/edu/main.do">안성 배움e ↗</a>
+        <a data-portal-link="library" class="ai-portal-btn" href="https://www.anseong.go.kr/library/main.do">안성시 도서관 ↗</a>
+        <a data-portal-link="ilovemom" class="ai-portal-btn" href="https://www.anseong.go.kr/deptPortal/ilovemom/main.do">아이러브맘카페 ↗</a>
+        <a data-portal-link="tour" class="ai-portal-btn" href="https://www.anseong.go.kr/tour/main.do">안성시 문화관광 ↗</a>
+        <a data-portal-link="ccas" class="ai-portal-btn" href="https://www.anseong.go.kr/ccas/main.do">대한민국 문화도시 안성 ↗</a>
+        <a data-portal-link="arthall" class="ai-portal-btn" href="https://www.anseong.go.kr/arthall/concert/list.do?mId=0202010100">안성맞춤아트홀 ↗</a>
+        <a data-portal-link="museum" class="ai-portal-btn" href="https://www.anseong.go.kr/tourPortal/museum/main.do">안성맞춤박물관 ↗</a>
+        <a data-portal-link="41" class="ai-portal-btn" href="https://www.anseong.go.kr/tourPortal/41/main.do">3·1운동기념관 ↗</a>
+        <a data-portal-link="munhak" class="ai-portal-btn" href="https://www.anseong.go.kr/tourPortal/munhak/main.do">박두진문학관 ↗</a>
+        <a data-portal-link="sport" class="ai-portal-btn" href="https://reservation.anseong.go.kr/index.do">공공체육시설 예약 ↗</a>
+        <a data-portal-link="asimc" class="ai-portal-btn" href="https://www.asimc.or.kr/main.do">안성시시설관리공단 ↗</a>
+        <a data-portal-link="health" class="ai-portal-btn" href="https://www.anseong.go.kr/health/main.do">안성시 보건소 ↗</a>
+        <a data-portal-link="farm" class="ai-portal-btn" href="https://www.anseong.go.kr/farm/main.do">농업기술센터 ↗</a>
+        <a data-portal-link="bus" class="ai-portal-btn" href="https://www.anseong.go.kr/depart/contents.do?mId=0303010000">안성버스정보 ↗</a>
+      </div>
+      <a class="ai-more-btn" href="https://gthan74-ops.github.io/azit-anseong/" target="_blank" rel="noopener">아지트 안성 AI에게 더 물어보기 ↗</a>
+    </section>
+
+    <section class="section-card" data-view="home feed">
+      <div class="sec-head">
+        <h2 class="sec-title">오늘의 안성 주요 소식</h2>
+        <span id="feedUpdated" class="feed-updated"></span>
+        <button id="feedMoreBtn" class="shortcut-more" type="button" onclick="filterPortal('feed', document.getElementById('menuFeed'))">더보기 →</button>
+        <a id="feedExtLink" class="shortcut-more" style="text-decoration: none; display: none;" href="https://www.anseong.go.kr/portal/bbs/list.do?mId=0501010000&ptIdx=16">시청 공고 ↗</a>
+      </div>
+      <div class="cat-pills">
+        <button class="cat-pill active" type="button" onclick="filterFeedCat('all', this)">전체</button>
+        <button class="cat-pill" type="button" onclick="filterFeedCat('시정·혜택', this)">시정·혜택</button>
+        <button class="cat-pill" type="button" onclick="filterFeedCat('일자리·교육', this)">일자리·교육</button>
+        <button class="cat-pill" type="button" onclick="filterFeedCat('문화·관광', this)">문화·관광</button>
+        <button class="cat-pill" type="button" onclick="filterFeedCat('교통·로컬', this)">교통·로컬</button>
+      </div>
+      <div id="feedGrid" class="feed-grid"></div>
+      <div id="feedPagination" class="feed-pagination" aria-label="소식 페이지"></div>
+    </section>
+
+    <div class="dash-strip" data-view="home">
+      <button class="dash-tile" type="button" onclick="quickSearch('안성사랑카드랑 안성온시민 혜택 알려줘')">
+        <span class="dash-kicker">💳 안성사랑카드</span>
+        <span class="dash-val">10% 인센티브</span>
+        <span class="dash-sub">온시민 가입 +5천P</span>
+      </button>
+      <a class="dash-tile" href="https://www.anseong.go.kr/dashboard/index.html">
+        <span class="dash-kicker">📊 안성맞춤 대시보드</span>
+        <span class="dash-val">지원·공고 집계 ↗</span>
+        <span class="dash-sub">시청 공식 현황</span>
+      </a>
+      <button class="dash-tile" type="button" onclick="filterPortal('traffic', document.querySelectorAll('.q-item')[1])">
+        <span class="dash-kicker">🚌 4401 강남 막차</span>
+        <span class="dash-val">22:30 출발</span>
+        <span class="dash-sub">강남역 막차 23:50</span>
+      </button>
+      <button class="dash-tile" type="button" onclick="quickSearch('오늘 밤 안성 심야약국이랑 야간병원 어디 열어?')">
+        <span class="dash-kicker">💊 공공심야약국</span>
+        <span class="dash-val">21:00 ~ 24:00</span>
+        <span class="dash-sub">공도 영생·시내 1층</span>
+      </button>
+    </div>
+
+    <section class="shortcut-card" data-view="home">
+      <div class="shortcut-head">
+        <h2 class="shortcut-title">🏛️ 자주 쓰는 안성 공식 포털</h2>
+        <button class="shortcut-more" type="button" onclick="filterPortal('portals', document.getElementById('menuPortals'))">전체 20곳 보기 →</button>
+      </div>
+      <div class="shortcut-row">
+        <a class="shortcut-chip" href="https://www.anseong.go.kr/main.do">🏛️ 시청 민원·공고</a>
+        <a class="shortcut-chip" href="https://on.anseong.go.kr/main/web/index">🎁 안성온시민</a>
+        <a class="shortcut-chip" href="https://reservation.anseong.go.kr/index.do">⚽ 체육시설 예약</a>
+        <a class="shortcut-chip" href="https://www.anseong.go.kr/library/main.do">📚 도서관</a>
+        <a class="shortcut-chip" href="https://www.anseong.go.kr/depart/contents.do?mId=0303010000">🚌 버스정보</a>
+      </div>
+    </section>
+
+    <section class="section-card" data-view="portals" style="display: none;">
+      <div class="sec-head">
+        <h2 class="sec-title">🏛️ 안성시 공식 공공포털 디렉토리</h2>
+        <span class="sec-sub">4개 분야 · 20곳</span>
+      </div>
+      <div class="cat-pills">
+        <button class="cat-pill active" type="button" onclick="filterPortalCat('all', this)">전체 20</button>
+        <button class="cat-pill" type="button" onclick="filterPortalCat('city', this)">시정·혜택 5</button>
+        <button class="cat-pill" type="button" onclick="filterPortalCat('job', this)">일자리·교육·육아 4</button>
+        <button class="cat-pill" type="button" onclick="filterPortalCat('culture', this)">문화·관광·전시 6</button>
+        <button class="cat-pill" type="button" onclick="filterPortalCat('life', this)">체육·보건·농업·교통 5</button>
+      </div>
+      <div class="portal-grid">
+        <a class="portal-item" data-pcat="city" href="https://www.anseong.go.kr/main.do">
+          <div class="portal-info"><span class="portal-cat-tag">시정·혜택</span><h3 class="portal-name">안성시청 대표포털</h3><p class="portal-desc">고시·공고, 민원 안내, 시정 소식</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+        <a class="portal-item" data-pcat="city" href="https://www.anseong.go.kr/dashboard/index.html">
+          <div class="portal-info"><span class="portal-cat-tag">시정·혜택</span><h3 class="portal-name">안성맞춤 대시보드</h3><p class="portal-desc">지원사업·고시공고·행사 자동 집계</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+        <a class="portal-item" data-pcat="city" href="https://on.anseong.go.kr/main/web/index">
+          <div class="portal-info"><span class="portal-cat-tag">시정·혜택</span><h3 class="portal-name">안성온시민</h3><p class="portal-desc">가입 5천P 마일리지·지역화폐 전환</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+        <a class="portal-item" data-pcat="city" href="https://www.anseong.go.kr/map/main.do">
+          <div class="portal-info"><span class="portal-cat-tag">시정·혜택</span><h3 class="portal-name">안성e지도</h3><p class="portal-desc">행정복지센터·무인민원발급기·생활시설</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+        <a class="portal-item" data-pcat="city" href="https://anseongcl.go.kr/kr/bill.do">
+          <div class="portal-info"><span class="portal-cat-tag">시정·혜택</span><h3 class="portal-name">안성시의회</h3><p class="portal-desc">조례·의안 검색, 회의록·의정 소식</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+
+        <a class="portal-item" data-pcat="job" href="https://www.anseong.go.kr/findjob/main.do">
+          <div class="portal-info"><span class="portal-cat-tag">일자리·교육</span><h3 class="portal-name">안성시 일자리센터</h3><p class="portal-desc">안성·공도 일자리 상담 및 채용정보</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+        <a class="portal-item" data-pcat="job" href="https://www.anseong.go.kr/edu/main.do">
+          <div class="portal-info"><span class="portal-cat-tag">일자리·교육</span><h3 class="portal-name">안성 배움e</h3><p class="portal-desc">평생학습 강좌 수강신청·청년톡톡</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+        <a class="portal-item" data-pcat="job" href="https://www.anseong.go.kr/library/main.do">
+          <div class="portal-info"><span class="portal-cat-tag">일자리·교육</span><h3 class="portal-name">안성시 도서관</h3><p class="portal-desc">공공 6곳·작은도서관 도서검색·예약</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+        <a class="portal-item" data-pcat="job" href="https://www.anseong.go.kr/deptPortal/ilovemom/main.do">
+          <div class="portal-info"><span class="portal-cat-tag">육아</span><h3 class="portal-name">아이러브맘카페</h3><p class="portal-desc">공도읍사무소 장난감대여·육아프로그램</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+
+        <a class="portal-item" data-pcat="culture" href="https://www.anseong.go.kr/tour/main.do">
+          <div class="portal-info"><span class="portal-cat-tag">문화·관광</span><h3 class="portal-name">안성시 문화관광</h3><p class="portal-desc">명소·축제·호수관광·추천 코스</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+        <a class="portal-item" data-pcat="culture" href="https://www.anseong.go.kr/ccas/main.do">
+          <div class="portal-info"><span class="portal-cat-tag">문화·관광</span><h3 class="portal-name">대한민국 문화도시 안성</h3><p class="portal-desc">안성문화장·공예·문화도시 행사</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+        <a class="portal-item" data-pcat="culture" href="https://www.anseong.go.kr/arthall/concert/list.do?mId=0202010100">
+          <div class="portal-info"><span class="portal-cat-tag">문화·관광</span><h3 class="portal-name">안성맞춤아트홀</h3><p class="portal-desc">공연·전시 일정 및 온라인 예매</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+        <a class="portal-item" data-pcat="culture" href="https://www.anseong.go.kr/tourPortal/museum/main.do">
+          <div class="portal-info"><span class="portal-cat-tag">문화·관광</span><h3 class="portal-name">안성맞춤박물관</h3><p class="portal-desc">안성 유기·역사 전시 및 교육 안내</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+        <a class="portal-item" data-pcat="culture" href="https://www.anseong.go.kr/tourPortal/41/main.do">
+          <div class="portal-info"><span class="portal-cat-tag">문화·관광</span><h3 class="portal-name">안성3·1운동기념관</h3><p class="portal-desc">전시·체험·관람 안내</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+        <a class="portal-item" data-pcat="culture" href="https://www.anseong.go.kr/tourPortal/munhak/main.do">
+          <div class="portal-info"><span class="portal-cat-tag">문화·관광</span><h3 class="portal-name">박두진문학관</h3><p class="portal-desc">문학산책 특강·기획전시 안내</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+
+        <a class="portal-item" data-pcat="life" href="https://reservation.anseong.go.kr/index.do">
+          <div class="portal-info"><span class="portal-cat-tag">체육·생활</span><h3 class="portal-name">공공체육시설 예약</h3><p class="portal-desc">풋살장·테니스장·배드민턴장 예약</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+        <a class="portal-item" data-pcat="life" href="https://www.asimc.or.kr/main.do">
+          <div class="portal-info"><span class="portal-cat-tag">체육·생활</span><h3 class="portal-name">안성시시설관리공단</h3><p class="portal-desc">종합운동장·교통약자 이동지원센터</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+        <a class="portal-item" data-pcat="life" href="https://www.anseong.go.kr/health/main.do">
+          <div class="portal-info"><span class="portal-cat-tag">보건</span><h3 class="portal-name">안성시 보건소</h3><p class="portal-desc">예방접종·건강검진·맞춤 보건사업</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+        <a class="portal-item" data-pcat="life" href="https://www.anseong.go.kr/farm/main.do">
+          <div class="portal-info"><span class="portal-cat-tag">농업</span><h3 class="portal-name">안성시 농업기술센터</h3><p class="portal-desc">농업 지원사업·교육·농산물 정보</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+        <a class="portal-item" data-pcat="life" href="https://www.anseong.go.kr/depart/contents.do?mId=0303010000">
+          <div class="portal-info"><span class="portal-cat-tag">교통</span><h3 class="portal-name">안성버스정보</h3><p class="portal-desc">광역·시내버스 시간표 및 터미널 안내</p></div>
+          <span class="portal-go">열기 ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="savedSection" class="section-card" data-view="saved" style="display: none;">
+      <div class="sec-head">
+        <h2 class="sec-title">⭐ 내가 저장한 안성 소식</h2>
+        <span class="sec-sub">자동 동기화</span>
+      </div>
+      <div id="savedGrid" class="feed-grid"></div>
+    </section>
+
+    <div class="sub-grid">
+      <section class="section-card" data-view="home traffic" style="margin-bottom: 0;">
+        <div class="sec-head">
+          <h2 class="sec-title">🚌 교통 · 심야약국 빠른 조회</h2>
+          <span class="sec-sub">공도·시내</span>
+        </div>
+        <div class="pill-switch">
+          <button class="pill-btn active" type="button" onclick="selectTransit('4401', this)">4401 강남</button>
+          <button class="pill-btn" type="button" onclick="selectTransit('4402', this)">4402 강남</button>
+          <button class="pill-btn" type="button" onclick="selectTransit('4305', this)">4305 문정</button>
+          <button class="pill-btn" type="button" onclick="selectTransit('8200', this)">8200 수원</button>
+          <button class="pill-btn" type="button" onclick="selectTransit('pharmacy', this)">심야약국</button>
+          <button class="pill-btn" type="button" onclick="selectTransit('clinic', this)">야간병원</button>
+        </div>
+        <div id="transitFocus" class="focus-box"></div>
+      </section>
+
+      <section class="section-card" data-view="home community" style="margin-bottom: 0;">
+        <div class="sec-head">
+          <h2 class="sec-title">💬 동네 소식 · 생활 팁</h2>
+          <button class="w-action" type="button" onclick="togglePostDrawer()">+ 제보하기</button>
+        </div>
+        <form id="postDrawer" class="post-drawer" onsubmit="addCommunityPost(event)">
+          <div style="display: flex; gap: 8px;">
+            <select id="postCat" style="max-width: 115px;">
+              <option value="동네소식">동네소식</option>
+              <option value="교통제보">교통제보</option>
+              <option value="생활팁">생활팁</option>
+            </select>
+            <input id="postTitle" type="text" placeholder="제목 (예: 공도 우체국 앞 도로 공사)" required>
+          </div>
+          <textarea id="postBody" rows="2" placeholder="간단한 내용을 적어 주세요" required></textarea>
+          <button class="post-submit" type="submit">등록</button>
+        </form>
+        <div id="communityList"></div>
+      </section>
+    </div>
+
+    <footer class="azit-footer">
+      <div class="footer-top">
+        <div>
+          <h2 class="footer-brand">만든 곳 · 아지트 안성 (AZIT ANSEONG)</h2>
+          <p class="footer-desc">
+            "지역의 가능성이 브랜드가 되는 곳." 안성을 기반으로 브랜드 콘텐츠·AI 마케팅 운영·로컬 파트너십을 만드는 브랜드 스튜디오입니다. (모두의 창업 2R 진출 확정 · 황금배소금 운영)
+          </p>
+        </div>
+        <div class="footer-links">
+          <a class="footer-btn" href="https://gthan74-ops.github.io/azit-anseong/">아지트 안성 사이트 ↗</a>
+          <a class="footer-btn" href="https://gthan74-ops.github.io/azit-anseong/" target="_blank" rel="noopener">업데이트 요청</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>안모닷컴(안성의 모든 것) · 대표 한규태 · 문의 kthan74@naver.com</span>
+        <span>
+          날씨·대기질: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (실시간) ·
+          소식: <a href="https://www.anseong.go.kr/" target="_blank" rel="noopener">안성시 공식 누리집</a>
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 소식 상세 모달 (원문 링크는 카드 데이터의 url로 연결) -->
+  <div id="detailModal" class="modal-backdrop" onclick="closeDetail(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <span id="modalSource" class="modal-source"></span>
+        <button class="modal-close" type="button" onclick="closeDetail()">✕</button>
+      </div>
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <div id="modalMeta" class="modal-meta"></div>
+      <p id="modalBody" class="modal-body"></p>
+
+      <div class="modal-actions">
+        <a id="modalLinkOrigin" class="static-link primary" href="#" target="_blank" rel="noopener">원문 사이트 열기 ↗</a>
+        <a id="modalLinkAsk" class="static-link secondary active" href="https://gthan74-ops.github.io/azit-anseong/" target="_blank" rel="noopener">아지트 안성 AI에 문의하기 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentFeedCat = 'all';
+    let currentView = 'home';
+    let currentFeedPage = 1;
+    const FEED_PAGE_SIZE = 4;
+
+    const FEED_BUILTIN = [
+      {
+        id: 'f1',
+        cat: '문화·관광',
+        source: '안성팜랜드',
+        icon: '🎡',
+        title: "안성팜랜드 '메리윈터팜' 개막…소인 무료 승마에 25일 눈썰매장까지",
+        body: "기간: 2026.12.05(토) ~ 2027.02.09(화)\n\n• 12월 '반짝 반짝 메리팜': 초대형 크리스마스 트리 포토존, 동물 먹이주기 체험, 당일 소인 유료입장 시 어린이 체험승마 1회 무료(12.31까지)\n• 12월 25일 오픈: 야외 눈썰매장 & 실내 빙어잡기 체험장\n• 현장 입장권 1만 원당 2,000원 웰컴쿠폰 증정",
+        svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E4D3B"/><stop offset="100%" stop-color="#3B8C66"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g1)"/>
+          <circle cx="320" cy="65" r="36" fill="#FDE68A" opacity="0.9"/>
+          <polygon points="150,70 95,180 205,180" fill="#14532D"/>
+          <polygon points="150,115 80,225 220,225" fill="#166534"/>
+          <circle cx="150" cy="65" r="9" fill="#FBBF24"/>
+          <circle cx="132" cy="145" r="6" fill="#F87171"/>
+          <circle cx="168" cy="165" r="6" fill="#FDE047"/>
+          <circle cx="120" cy="200" r="6" fill="#60A5FA"/>
+          <path d="M0 245 Q120 220 260 240 T400 230 L400 300 L0 300 Z" fill="#ECFDF5" opacity="0.9"/>
+        </svg>`
+      },
+      {
+        id: 'f2',
+        cat: '시정·혜택',
+        source: '안성시청 경제',
+        icon: '💳',
+        title: '12월 안성사랑카드 인센티브 10%…안성온시민 5천원 마일리지까지',
+        body: "12월 안성 지역화폐 & 생활인구 플랫폼 혜택 요약:\n\n• 안성사랑카드: 12월 충전 시 10% 인센티브 + 추가 혜택\n• 안성온시민: 가입 즉시 5,000원 마일리지 지급(지역화폐 전환 가능) 및 공공체육시설·플러스샵 가맹점 할인",
+        svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1D4ED8"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g2)"/>
+          <rect x="65" y="70" width="270" height="165" rx="18" fill="#FFFFFF" opacity="0.16"/>
+          <rect x="85" y="95" width="52" height="36" rx="7" fill="#FDE047"/>
+          <text x="85" y="185" fill="#FFFFFF" font-size="38" font-weight="800" font-family="sans-serif">10% + 5,000P</text>
+        </svg>`
+      },
+      {
+        id: 'f3',
+        cat: '교통·로컬',
+        source: '안성 교통',
+        icon: '🚌',
+        title: '공도중·롯데마트 정차 4401번 강남 막차 22:30, 만차 시 대안 노선',
+        body: "공도읍 ↔ 서울 주요 광역버스 핵심 정리:\n\n• 4401번(강남역): 한경대 첫차 05:00 · 막차 22:30 / 강남역 막차 23:50\n• 11.6부터 공도중(블루밍)·롯데마트(문기)·이마트앞 추가 정차\n• 만차 시 대안: 4402번(강남역, 일 32회) 또는 4305번(문정역, 일 24회)",
+        svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F172A"/><stop offset="100%" stop-color="#334155"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g3)"/>
+          <rect x="75" y="65" width="250" height="145" rx="22" fill="#EF4444"/>
+          <rect x="95" y="85" width="210" height="65" rx="10" fill="#DBEAFE"/>
+          <circle cx="125" cy="215" r="22" fill="#020617"/>
+          <circle cx="275" cy="215" r="22" fill="#020617"/>
+          <text x="145" y="128" fill="#1E293B" font-size="34" font-weight="900" font-family="monospace">4401</text>
+        </svg>`
+      },
+      {
+        id: 'f4',
+        cat: '시정·혜택',
+        source: '안성시청 공고',
+        icon: '📢',
+        title: "청년 창업 팝업스토어 '오늘, 나도 사장님' & 관광굿즈 판매업체 모집",
+        body: "안성시청 12월 5일 주요 공고:\n\n• 안성 청년 창업 팝업스토어 「오늘, 나도 사장님」 (사회복지과)\n• 관광굿즈 판매 참여업체 모집 (문화관광과)\n• 청년문화공간 청년톡톡 크리스마스 프로그램 수강생 모집\n\n문의: 안성시청 콜센터 031-678-2114",
+        svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#10B981"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g4)"/>
+          <rect x="95" y="55" width="210" height="185" rx="16" fill="#FFFFFF" opacity="0.92"/>
+          <rect x="125" y="88" width="90" height="16" rx="8" fill="#059669"/>
+          <rect x="125" y="122" width="150" height="12" rx="6" fill="#CBD5E1"/>
+          <rect x="125" y="148" width="130" height="12" rx="6" fill="#CBD5E1"/>
+          <rect x="125" y="174" width="100" height="12" rx="6" fill="#CBD5E1"/>
+        </svg>`
+      },
+      {
+        id: 'f5',
+        cat: '문화·관광',
+        source: '안성 문화',
+        icon: '🎼',
+        title: '안성맞춤아트홀 베토벤 무료 상영(12.9) & 박두진문학관 이병률 특강',
+        body: "이번 주 안성 문화·강연 일정:\n\n• 12.09(수) 19:30: 안성맞춤아트홀 4층 문화살롱 SAC ON SCREEN <스피릿 오브 베토벤> (사전 예매자 무료)\n• 12.12(토) 14:00: 박두진문학관 이병률 시인 초청 '문학산책' 특강",
+        svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6D28D9"/><stop offset="100%" stop-color="#EC4899"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g5)"/>
+          <circle cx="200" cy="145" r="78" fill="#FFFFFF" opacity="0.16"/>
+          <circle cx="165" cy="175" r="22" fill="#FFFFFF"/>
+          <circle cx="235" cy="160" r="22" fill="#FFFFFF"/>
+          <path d="M183 175 V90 L253 75 V160" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'f6',
+        cat: '교통·로컬',
+        source: '아지트 안성',
+        icon: '🍐',
+        title: "안성 배 요리소금 '황금배소금', 모두의 창업 2R 진출 확정·2,500만원 확보",
+        body: "아지트 안성 대표 로컬 프로젝트 소식:\n\n• 안성 배의 풍미를 담은 프리미엄 요리소금 '황금배소금'\n• 2026 모두의 창업 로컬트랙 2라운드 진출 확정 · 창업지원금 2,500만 원 확보\n• 상표출원 완료 및 표준 6단계 공정 기반 사업화 진행 중",
+        svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#B45309"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g6)"/>
+          <ellipse cx="200" cy="165" rx="68" ry="74" fill="#FEF3C7"/>
+          <ellipse cx="200" cy="108" rx="44" ry="48" fill="#FEF3C7"/>
+          <path d="M200 62 Q212 36 232 42" stroke="#78350F" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <ellipse cx="230" cy="52" rx="18" ry="9" fill="#16A34A" transform="rotate(-20 230 52)"/>
+        </svg>`
+      },
+      {
+        id: 'f7',
+        cat: '일자리·교육',
+        source: '안성 배움e',
+        icon: '📚',
+        title: '안성 배움e · 청년톡톡 크리스마스 강좌 & 평생학습 프로그램 수강신청',
+        body: "안성시 평생학습 포털 '안성 배움e' 주요 소식:\n\n• 청년문화공간 청년톡톡 크리스마스 프로그램 수강생 모집\n• 박두진문학관 이병률 작가 초청 문학 특강 연계 안내\n• 안성 관내 평생교육기관 현황·수강신청 한눈에 조회",
+        svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F766E"/><stop offset="100%" stop-color="#14B8A6"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g7)"/>
+          <rect x="85" y="75" width="110" height="150" rx="10" fill="#FFFFFF" opacity="0.92"/>
+          <rect x="205" y="75" width="110" height="150" rx="10" fill="#CCFBF1"/>
+          <rect x="105" y="105" width="70" height="10" rx="5" fill="#0F766E"/>
+          <rect x="105" y="128" width="55" height="8" rx="4" fill="#94A3B8"/>
+          <rect x="225" y="105" width="70" height="10" rx="5" fill="#0F766E"/>
+          <rect x="225" y="128" width="55" height="8" rx="4" fill="#94A3B8"/>
+        </svg>`
+      },
+      {
+        id: 'f8',
+        cat: '일자리·교육',
+        source: '안성 일자리',
+        icon: '💼',
+        title: '안성·공도 일자리센터 평일 맞춤 취업상담…채용공고 상시 안내',
+        body: "안성시 일자리센터 이용 안내:\n\n• 안성일자리센터: 031-686-1753~8 (평일 09:00~18:00)\n• 공도일자리센터: 031-678-3656~7 (평일 09:00~18:00)\n• 지역 기업 구인 정보·이력서 컨설팅·동행면접 지원",
+        svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E3A8A"/><stop offset="100%" stop-color="#3B82F6"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g8)"/>
+          <rect x="95" y="95" width="210" height="135" rx="16" fill="#FFFFFF" opacity="0.92"/>
+          <path d="M165 95 V75 H235 V95" stroke="#FFFFFF" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <rect x="95" y="145" width="210" height="10" fill="#3B82F6" opacity="0.4"/>
+          <rect x="182" y="138" width="36" height="24" rx="6" fill="#1E3A8A"/>
+        </svg>`
+      },
+      {
+        id: 'f9',
+        cat: '문화·관광',
+        source: '안성 박물관',
+        icon: '🏺',
+        title: '안성맞춤박물관 · 안성 유기·역사 상설전시 및 교육 안내',
+        body: "안성맞춤박물관 관람 안내:\n\n• 안성 유기를 중심으로 안성의 역사문화를 알리는 시립박물관\n• 운영시간: 화~일 09:00~18:00 (17:00 입장 마감)\n• 문의: 031-676-4352",
+        svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g9" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#78350F"/><stop offset="100%" stop-color="#D97706"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g9)"/>
+          <ellipse cx="200" cy="175" rx="70" ry="60" fill="#FDE68A"/>
+          <rect x="172" y="95" width="56" height="35" rx="8" fill="#FDE68A"/>
+          <ellipse cx="200" cy="95" rx="34" ry="8" fill="#F59E0B"/>
+        </svg>`
+      },
+      {
+        id: 'f10',
+        cat: '문화·관광',
+        source: '3·1기념관',
+        icon: '🕊️',
+        title: '안성3·1운동기념관 · 전국 3대 실력항쟁지 상설·기획전시',
+        body: "안성3·1운동기념관 안내:\n\n• 1919년 안성의 독립운동 역사를 담은 상설·기획전시 운영\n• 관람 및 체험 프로그램 상시 안내\n• 문의: 031-678-2500",
+        svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g10" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#64748B"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g10)"/>
+          <rect x="175" y="65" width="50" height="165" rx="8" fill="#F8FAFC"/>
+          <rect x="120" y="210" width="160" height="22" rx="6" fill="#CBD5E1"/>
+        </svg>`
+      },
+      {
+        id: 'f11',
+        cat: '일자리·교육',
+        source: '안성 도서관',
+        icon: '📖',
+        title: '안성시 도서관 · 공공 6곳·작은도서관 도서검색 및 대출 예약',
+        body: "안성시 도서관 통합 포털 안내:\n\n• 중앙·공도·아양·일죽·진사·보개 도서관 및 작은도서관 통합 검색\n• 희망도서 신청·상호대차·독서문화 프로그램 안내\n• 문의: 031-676-7941~2",
+        svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g11" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4338CA"/><stop offset="100%" stop-color="#6366F1"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g11)"/>
+          <rect x="105" y="75" width="48" height="150" rx="6" fill="#E0E7FF"/>
+          <rect x="165" y="60" width="52" height="165" rx="6" fill="#FFFFFF"/>
+          <rect x="230" y="85" width="52" height="140" rx="6" fill="#C7D2FE"/>
+        </svg>`
+      },
+      {
+        id: 'f12',
+        cat: '일자리·교육',
+        source: '맘카페 공도',
+        icon: '🧸',
+        title: '공도 아이러브맘카페 · 만 5세 미만 장난감 무료대여 및 놀이교실',
+        body: "안성시 아이러브맘카페(공도읍사무소 1층) 안내:\n\n• 장난감 대여: 1가정당 2점(대1·소1), 2주간 무료 대여 (평일 10:00~17:00)\n• 36개월 미만 영유아 교육 프로그램 매월 10~15일 접수\n• 문의: 031-678-6850",
+        svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g12" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DB2777"/><stop offset="100%" stop-color="#F472B6"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g12)"/>
+          <circle cx="150" cy="115" r="28" fill="#FCE7F3"/>
+          <circle cx="250" cy="115" r="28" fill="#FCE7F3"/>
+          <circle cx="200" cy="155" r="56" fill="#FFFFFF"/>
+          <circle cx="200" cy="172" r="20" fill="#FBCFE8"/>
+        </svg>`
+      },
+      {
+        id: 'f13',
+        cat: '교통·로컬',
+        source: '안성 체육',
+        icon: '⚽',
+        title: '안성 공공체육시설 통합예약 · 풋살·테니스·배드민턴장 온라인 대관',
+        body: "안성시 공공체육시설 예약시스템 안내:\n\n• 종합운동장, 배드민턴전용구장, 테니스·소프트테니스구장, 야구장 예약\n• 안성온시민 가입 시 공공체육시설 할인 혜택 연계",
+        svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g13" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#15803D"/><stop offset="100%" stop-color="#22C55E"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g13)"/>
+          <rect x="60" y="65" width="280" height="170" rx="12" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.8"/>
+          <circle cx="200" cy="150" r="36" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.8"/>
+          <line x1="200" y1="65" x2="200" y2="235" stroke="#FFFFFF" stroke-width="6" opacity="0.8"/>
+        </svg>`
+      },
+      {
+        id: 'f14',
+        cat: '시정·혜택',
+        source: '안성 보건소',
+        icon: '🏥',
+        title: '안성시 보건소 · 맞춤형 보건사업·예방접종 및 건강검진 안내',
+        body: "안성시 보건소 이용 안내:\n\n• 위치: 안성시 강변로74번길 18 (도기동)\n• 예방접종, 모자보건, 만성질환 관리 등 시민 맞춤형 보건사업 조회\n• 문의: 031-678-5710",
+        svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g14" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g14)"/>
+          <rect x="172" y="75" width="56" height="150" rx="12" fill="#FFFFFF"/>
+          <rect x="125" y="122" width="150" height="56" rx="12" fill="#FFFFFF"/>
+        </svg>`
+      },
+      {
+        id: 'f15',
+        cat: '교통·로컬',
+        source: '농기센터',
+        icon: '🌾',
+        title: '안성시 농업기술센터 · 농업인 지원사업·교육 및 농산물 정보',
+        body: "안성시 농업기술센터 주요 안내:\n\n• 안성 배·한우·인삼 등 특산물 재배기술 및 스마트농업 교육\n• 농기계 임대, 토양검정, 농업인 지원사업 공고",
+        svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g15" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#65A30D"/><stop offset="100%" stop-color="#A3E635"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g15)"/>
+          <circle cx="200" cy="145" r="65" fill="#FEF08A" opacity="0.9"/>
+          <path d="M0 230 Q140 190 280 225 T400 215 L400 300 L0 300 Z" fill="#3F6212"/>
+        </svg>`
+      },
+      {
+        id: 'f16',
+        cat: '시정·혜택',
+        source: '안성e지도',
+        icon: '🗺️',
+        title: '안성e지도 · 공도·안성 행정복지센터 및 무인민원발급기 위치 안내',
+        body: "안성e지도 생활정보 안내:\n\n• 읍·면·동 행정복지센터 운영시간 및 연락처 조회\n• 가까운 무인민원발급기, 공영주차장, 생활편의시설 지도 검색",
+        svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g16" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0D9488"/><stop offset="100%" stop-color="#2DD4BF"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#g16)"/>
+          <path d="M200 70 C165 70 140 98 140 132 C140 178 200 232 200 232 C200 232 260 178 260 132 C260 98 235 70 200 70 Z" fill="#FFFFFF"/>
+          <circle cx="200" cy="130" r="22" fill="#0D9488"/>
+        </svg>`
+      }
+    ];
+
+    // 자동 수집(data/feed.json)이 실패해도 내장 16건으로 화면이 비지 않게 한다.
+    let FEED_CARDS = FEED_BUILTIN.slice();
+
+    // 내장 카드의 원문 링크(자동 수집 카드는 JSON의 url을 그대로 쓴다)
+    const STATIC_LINKS = {
+      f1: 'https://www.nhasfarmland.com/',
+      f2: 'https://on.anseong.go.kr/main/web/index',
+      f3: 'https://www.anseong.go.kr/depart/contents.do?mId=0303010000',
+      f4: 'https://www.anseong.go.kr/portal/bbs/list.do?mId=0501010000&ptIdx=16',
+      f5: 'https://www.anseong.go.kr/arthall/concert/list.do?mId=0202010100',
+      f6: 'https://gthan74-ops.github.io/azit-anseong/',
+      f7: 'https://www.anseong.go.kr/edu/main.do',
+      f8: 'https://www.anseong.go.kr/findjob/main.do',
+      f9: 'https://www.anseong.go.kr/tourPortal/museum/main.do',
+      f10: 'https://www.anseong.go.kr/tourPortal/41/main.do',
+      f11: 'https://www.anseong.go.kr/library/main.do',
+      f12: 'https://www.anseong.go.kr/deptPortal/ilovemom/main.do',
+      f13: 'https://reservation.anseong.go.kr/index.do',
+      f14: 'https://www.anseong.go.kr/health/main.do',
+      f15: 'https://www.anseong.go.kr/farm/main.do',
+      f16: 'https://www.anseong.go.kr/map/main.do'
+    };
+    const AZIT_URL = 'https://gthan74-ops.github.io/azit-anseong/';
+    const FEED_CATS = ['시정·혜택', '일자리·교육', '문화·관광', '교통·로컬'];
+    const CAT_COLORS = {
+      '시정·혜택': ['#1D4ED8', '#0EA5E9'],
+      '일자리·교육': ['#0F766E', '#34D399'],
+      '문화·관광': ['#6D28D9', '#EC4899'],
+      '교통·로컬': ['#0F172A', '#475569']
+    };
+
+    function formatDateText(d) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || '');
+      if (!m) return d || '';
+      return Number(m[1]) === new Date().getFullYear() ? `${m[2]}.${m[3]}` : `${m[1]}.${m[2]}.${m[3]}`;
+    }
+
+    // 썸네일 이미지가 없는 자동 수집 카드용 그래픽
+    function makeCatThumb(c) {
+      const [a, b] = CAT_COLORS[c.cat] || ['#1E4D3B', '#3B8C66'];
+      const gid = 'tg' + String(c.id).replace(/[^a-zA-Z0-9_-]/g, '');
+      return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(c.cat || '안성 소식')}">
+          <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${a}"/><stop offset="100%" stop-color="${b}"/></linearGradient></defs>
+          <rect width="400" height="300" fill="url(#${gid})"/>
+          <circle cx="338" cy="56" r="82" fill="#FFFFFF" opacity="0.09"/>
+          <circle cx="58" cy="256" r="96" fill="#FFFFFF" opacity="0.07"/>
+          <text x="200" y="150" text-anchor="middle" font-size="82">${escapeHtml(c.icon || '📌')}</text>
+          <text x="200" y="212" text-anchor="middle" fill="#FFFFFF" opacity="0.92" font-size="23" font-weight="700" font-family="sans-serif">${escapeHtml(formatDateText(c.date || ''))}</text>
+        </svg>`;
+    }
+
+    function normalizeFeedItem(raw, idx) {
+      const title = String((raw && raw.title) || '').trim();
+      if (!title) return null;
+      const cat = FEED_CATS.includes(raw.cat) ? raw.cat : '시정·혜택';
+      const url = /^https?:\/\//.test(String((raw && raw.url) || '')) ? raw.url : '';
+      const id = 'n' + String((raw && raw.id) || idx).replace(/[^0-9A-Za-z_-]/g, '') + '_' + idx;
+      return {
+        id: id,
+        cat: cat,
+        source: String(raw.source || '안성시').slice(0, 24),
+        icon: String(raw.icon || '📌').slice(0, 4),
+        title: title,
+        body: String(raw.body || ''),
+        url: url,
+        date: String(raw.date || '')
+      };
+    }
+
+    // --- 공도읍 실시간 날씨·대기질 (Open-Meteo, 키 없이 브라우저에서 직접 조회) ---
+    const WEATHER_POINT = { lat: 37.0626, lon: 127.1630, label: '공도' };
+    const ANSEONG_WEATHER = { temp: null, sky: '', icon: '🌤️', pm10: null, pm25: null, dust: '' };
+    const WMO_LABEL = {
+      0: ['☀️', '맑음'], 1: ['🌤️', '대체로 맑음'], 2: ['⛅', '구름 조금'], 3: ['☁️', '흐림'],
+      45: ['🌫️', '안개'], 48: ['🌫️', '안개'],
+      51: ['🌦️', '약한 이슬비'], 53: ['🌦️', '이슬비'], 55: ['🌦️', '이슬비'],
+      61: ['🌧️', '약한 비'], 63: ['🌧️', '비'], 65: ['🌧️', '강한 비'],
+      66: ['🌧️', '어는 비'], 67: ['🌧️', '어는 비'],
+      71: ['❄️', '약한 눈'], 73: ['❄️', '눈'], 75: ['❄️', '많은 눈'], 77: ['❄️', '싸락눈'],
+      80: ['🌦️', '소나기'], 81: ['🌧️', '소나기'], 82: ['⛈️', '강한 소나기'],
+      85: ['🌨️', '눈 소나기'], 86: ['🌨️', '눈 소나기'],
+      95: ['⛈️', '천둥번개'], 96: ['⛈️', '천둥번개'], 99: ['⛈️', '천둥번개']
+    };
+
+    function dustGrade(pm10, pm25) {
+      const order = ['좋음', '보통', '나쁨', '매우나쁨'];
+      const g10 = pm10 == null ? 0 : pm10 <= 30 ? 0 : pm10 <= 80 ? 1 : pm10 <= 150 ? 2 : 3;
+      const g25 = pm25 == null ? 0 : pm25 <= 15 ? 0 : pm25 <= 35 ? 1 : pm25 <= 75 ? 2 : 3;
+      return order[Math.max(g10, g25)];
+    }
+
+    function fetchJsonWithTimeout(url, ms) {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+      return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .finally(() => { if (timer) clearTimeout(timer); });
+    }
+
+    async function loadWeather() {
+      const pill = document.getElementById('weatherPill');
+      if (!pill) return;
+      const q = `latitude=${WEATHER_POINT.lat}&longitude=${WEATHER_POINT.lon}&timezone=Asia%2FSeoul`;
+      try {
+        const [w, a] = await Promise.all([
+          fetchJsonWithTimeout('https://api.open-meteo.com/v1/forecast?' + q + '&current=temperature_2m,weather_code', 7000),
+          fetchJsonWithTimeout('https://air-quality-api.open-meteo.com/v1/air-quality?' + q + '&current=pm10,pm2_5', 7000).catch(() => null)
+        ]);
+        const cur = (w && w.current) || {};
+        if (typeof cur.temperature_2m !== 'number') throw new Error('no temperature');
+        const [icon, sky] = WMO_LABEL[cur.weather_code] || ['🌤️', '맑음'];
+        ANSEONG_WEATHER.temp = Math.round(cur.temperature_2m);
+        ANSEONG_WEATHER.sky = sky;
+        ANSEONG_WEATHER.icon = icon;
+        if (a && a.current) {
+          ANSEONG_WEATHER.pm10 = typeof a.current.pm10 === 'number' ? Math.round(a.current.pm10) : null;
+          ANSEONG_WEATHER.pm25 = typeof a.current.pm2_5 === 'number' ? Math.round(a.current.pm2_5) : null;
+          ANSEONG_WEATHER.dust = dustGrade(ANSEONG_WEATHER.pm10, ANSEONG_WEATHER.pm25);
+        }
+        pill.textContent = `${icon} ${WEATHER_POINT.label} ${ANSEONG_WEATHER.temp}°C` + (ANSEONG_WEATHER.dust ? ` · ${ANSEONG_WEATHER.dust}` : '');
+      } catch (err) {
+        console.warn('[안모닷컴] 실시간 날씨를 불러오지 못했습니다.', err);
+        pill.textContent = '🌐 안성 날씨 확인';
+      }
+    }
+
+    async function loadFeed() {
+      const label = document.getElementById('feedUpdated');
+      try {
+        const res = await fetch('./data/feed.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const items = (Array.isArray(data.items) ? data.items : [])
+          .map(normalizeFeedItem)
+          .filter(Boolean);
+        if (!items.length) throw new Error('empty feed');
+        FEED_CARDS = items;
+        if (label) {
+          const stamp = String(data.updatedLabel || data.updated || '')
+            .replace(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}:\d{2}).*$/, '$2.$3 $4');
+          label.textContent = '공식 소식 ' + items.length + '건' + (stamp ? ' · ' + stamp + ' 자동 수집' : '');
+        }
+        if (currentFeedCat !== 'all' && !FEED_CARDS.some(c => c.cat === currentFeedCat)) currentFeedCat = 'all';
+        currentFeedPage = 1;
+        renderFeed();
+      } catch (err) {
+        console.warn('[안모닷컴] data/feed.json을 불러오지 못해 내장 소식을 표시합니다.', err);
+        if (label) label.textContent = '내장 소식 표시 중';
+        renderFeed();
+      }
+    }
+
+    const TRANSIT_DATA = {
+      '4401': { route: '4401번 광역버스 (한경대 ↔ 공도 ↔ 강남역)', times: '한경대 첫차 05:00 · 막차 22:30 | 강남역 막차 23:50', note: '평일 배차 15~30분 · 11.6부터 공도중·롯데마트·이마트앞 추가 정차' },
+      '4402': { route: '4402번 광역버스 (동광아파트·안성 ↔ 강남역)', times: '하루 32회 운행 · 4401 만차 시 대안', note: '동광아파트 정차 · 양재IC 경유 강남역 직행' },
+      '4305': { route: '4305번 광역버스 (안성·공도 ↔ 문정역)', times: '하루 24회 운행 · 송파·잠실권 환승 편리', note: '공도중(블루밍)·롯데마트(문기)·이마트앞 정차' },
+      '8200': { route: '직행좌석 8200(수원) · 8201(야탑) · 8202(동탄) · 8204(범계)', times: '8200(32회) · 8201(20회) · 8202(20회) · 8204(11회)', note: '공도중·롯데마트·이마트앞 정류장 공통 정차' },
+      'pharmacy': { route: '안성시 공공심야약국 2곳 (연중무휴 21:00 ~ 24:00)', times: '공도읍: 영생약국 | 시내 동지역: 1층약국 (남파로 75)', note: '월 1~2회 자율 휴무가 있을 수 있어 심야 방문 전 전화 확인을 권장해요.' },
+      'clinic': { route: '공도읍 야간 · 주말 진료 병원', times: '삼성키즈소아과(~20시/일 ~14시) · 도담소아과(~20시)', note: '안성경옥당한의원(월~목 ~21시, 주말 진료) · 터미널마취통증의학과(평일 ~20시)' }
+    };
+
+    const DEFAULT_COMMUNITY = [
+      { id: 'c2', cat: '교통제보', title: '공도 출근시간 4401 만차 땐 4402·4305 활용', body: '공도중·롯데마트·이마트앞 정류장에서도 바로 탈 수 있습니다.', baseLikes: 7 },
+      { id: 'c3', cat: '동네소식', title: '안성온시민 가입 시 5,000원 마일리지 지급', body: '체육시설 할인과 플러스샵 적립, 지역화폐 전환이 가능합니다.', baseLikes: 5 }
+    ];
+
+    function isSaved(id) { return localStorage.getItem('anmo_saved_' + id) === '1'; }
+
+    function toggleSave(id, e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const key = 'anmo_saved_' + id;
+      if (localStorage.getItem(key) === '1') localStorage.removeItem(key);
+      else localStorage.setItem(key, '1');
+      renderFeed();
+    }
+
+    function openDetail(id) {
+      const item = FEED_CARDS.find(c => c.id === id);
+      if (!item) return;
+      document.getElementById('modalSource').textContent = (item.icon ? item.icon + ' ' : '') + (item.source || '');
+      document.getElementById('modalTitle').textContent = item.title;
+
+      const metaParts = [];
+      if (item.date) metaParts.push(formatDateText(item.date));
+      if (item.cat) metaParts.push(item.cat);
+      const metaEl = document.getElementById('modalMeta');
+      metaEl.textContent = metaParts.join(' · ');
+      metaEl.style.display = metaParts.length ? 'block' : 'none';
+
+      document.getElementById('modalBody').textContent = item.body || '자세한 내용은 원문에서 확인해 주세요.';
+
+      const origin = document.getElementById('modalLinkOrigin');
+      const url = item.url || STATIC_LINKS[item.id] || '';
+      if (url) {
+        origin.href = url;
+        origin.textContent = '원문 사이트 열기 ↗';
+        origin.classList.add('active');
+      } else {
+        origin.removeAttribute('href');
+        origin.classList.remove('active');
+      }
+
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeDetail(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    function makeFeedCardHtml(c) {
+      const saved = isSaved(c.id);
+      const thumb = c.svg ? c.svg : makeCatThumb(c);
+      const meta = c.date ? `<div class="feed-meta">${formatDateText(c.date)}${c.cat ? ' · ' + escapeHtml(c.cat) : ''}</div>` : '';
+      return `
+        <button class="feed-card" type="button" onclick="openDetail('${c.id}')">
+          <div class="thumb-wrap">
+            ${thumb}
+            <div class="thumb-overlay">
+              <span class="source-badge">
+                <span class="source-dot">${escapeHtml(c.icon || '📍')}</span>
+                <span>${escapeHtml(c.source || '')}</span>
+              </span>
+              <span class="save-mini ${saved ? 'saved' : ''}" role="button" onclick="toggleSave('${c.id}', event)" aria-label="저장">${saved ? '★' : '☆'}</span>
+            </div>
+          </div>
+          <h3 class="feed-title">${escapeHtml(c.title)}</h3>
+          ${meta}
+        </button>
+      `;
+    }
+
+    function filterFeedCat(cat, btn) {
+      currentFeedCat = cat;
+      currentFeedPage = 1;
+      if (btn) {
+        btn.parentElement.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      renderFeed();
+    }
+
+    function setFeedPage(page) {
+      currentFeedPage = page;
+      renderFeed();
+    }
+
+    function filterPortalCat(cat, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      document.querySelectorAll('.portal-item').forEach(el => {
+        el.classList.toggle('hidden', cat !== 'all' && el.getAttribute('data-pcat') !== cat);
+      });
+    }
+
+    function renderFeed() {
+      const filtered = currentFeedCat === 'all' ? FEED_CARDS : FEED_CARDS.filter(c => c.cat === currentFeedCat);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / FEED_PAGE_SIZE));
+      if (currentFeedPage > totalPages) currentFeedPage = 1;
+      const start = (currentFeedPage - 1) * FEED_PAGE_SIZE;
+      const pageItems = filtered.slice(start, start + FEED_PAGE_SIZE);
+
+      document.getElementById('feedGrid').innerHTML = pageItems.map(makeFeedCardHtml).join('');
+
+      let pagesHtml = '';
+      for (let p = 1; p <= totalPages; p++) {
+        pagesHtml += `<button class="page-btn ${p === currentFeedPage ? 'active' : ''}" type="button" onclick="setFeedPage(${p})">${p}</button>`;
+      }
+      document.getElementById('feedPagination').innerHTML = pagesHtml;
+
+      const saved = FEED_CARDS.filter(c => isSaved(c.id));
+      document.getElementById('savedGrid').innerHTML = saved.length
+        ? saved.map(makeFeedCardHtml).join('')
+        : '<div style="grid-column: 1 / -1; text-align: center; padding: 20px; font-size: 13px; color: var(--text-muted);">저장한 소식이 없어요. 카드 오른쪽 ☆ 버튼을 눌러 모아 보세요.</div>';
+    }
+
+    function selectTransit(key, btn) {
+      if (btn) {
+        document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const d = TRANSIT_DATA[key];
+      document.getElementById('transitFocus').innerHTML = `
+        <div class="focus-route">${d.route}</div>
+        <div class="focus-times">${d.times}</div>
+        <div class="focus-note">${d.note}</div>
+      `;
+    }
+
+    function togglePostDrawer() { document.getElementById('postDrawer').classList.toggle('open'); }
+
+    function getUserPosts() {
+      const posts = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('anmo_post_')) {
+          try { posts.push(JSON.parse(localStorage.getItem(k))); } catch (e) {}
+        }
+      }
+      posts.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      return posts;
+    }
+
+    function addCommunityPost(e) {
+      e.preventDefault();
+      const cat = document.getElementById('postCat').value;
+      const title = document.getElementById('postTitle').value.trim();
+      const body = document.getElementById('postBody').value.trim();
+      if (!title || !body) return;
+      const id = 'u_' + Date.now();
+      const post = { id, cat, title, body, baseLikes: 0, ts: Date.now() };
+      localStorage.setItem('anmo_post_' + id, JSON.stringify(post));
+      document.getElementById('postTitle').value = '';
+      document.getElementById('postBody').value = '';
+      document.getElementById('postDrawer').classList.remove('open');
+      renderCommunity();
+    }
+
+    function toggleLike(id) {
+      const key = 'anmo_like_' + id;
+      if (localStorage.getItem(key) === '1') localStorage.removeItem(key);
+      else localStorage.setItem(key, '1');
+      renderCommunity();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function renderCommunity() {
+      const all = [...getUserPosts(), ...DEFAULT_COMMUNITY];
+      document.getElementById('communityList').innerHTML = all.map(p => {
+        const liked = localStorage.getItem('anmo_like_' + p.id) === '1';
+        const count = (p.baseLikes || 0) + (liked ? 1 : 0);
+        return `
+          <div class="compact-row">
+            <div style="min-width: 0; flex: 1;">
+              <span class="row-badge">${escapeHtml(p.cat)}</span>
+              <strong style="font-size: 13px;">${escapeHtml(p.title)}</strong>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">${escapeHtml(p.body)}</div>
+            </div>
+            <button class="like-btn ${liked ? 'liked' : ''}" type="button" onclick="toggleLike('${p.id}')">♥ ${count}</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setActiveMenu(btn) {
+      if (!btn) return;
+      document.querySelectorAll('.q-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function filterPortal(view, btn) {
+      currentView = view;
+      setActiveMenu(btn);
+      closeAiPanel();
+      document.querySelectorAll('[data-view]').forEach(el => {
+        const views = el.getAttribute('data-view').split(' ');
+        el.style.display = views.includes(view) ? '' : 'none';
+      });
+      const moreBtn = document.getElementById('feedMoreBtn');
+      const extLink = document.getElementById('feedExtLink');
+      if (moreBtn && extLink) {
+        moreBtn.style.display = view === 'home' ? '' : 'none';
+        extLink.style.display = view === 'feed' ? '' : 'none';
+      }
+      renderFeed();
+    }
+
+    function toggleClear() {
+      document.getElementById('clearBtn').classList.toggle('visible', document.getElementById('searchInput').value.length > 0);
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      toggleClear();
+      closeAiPanel();
+    }
+
+    function closeAiPanel() { document.getElementById('aiPanel').classList.remove('open'); }
+
+    function quickSearch(q, btn) {
+      setActiveMenu(btn);
+      document.getElementById('searchInput').value = q;
+      toggleClear();
+      runAiSearch(q);
+    }
+
+    function handleSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('searchInput').value.trim();
+      if (q) runAiSearch(q);
+    }
+
+    function runAiSearch(query) {
+      const q = query.toLowerCase();
+      let ans = '';
+      let matchedPortals = [];
+
+      if (q.includes('날씨') || q.includes('미세먼지') || q.includes('비') || q.includes('우산')) {
+        const w = ANSEONG_WEATHER;
+        if (w.temp === null) {
+          ans = '🌤️ 실시간 날씨를 불러오지 못했어요. 안성시 누리집이나 기상청 날씨누리에서 오늘 안성 날씨를 확인해 주세요.';
+          matchedPortals = ['main'];
+        } else {
+          ans = `${w.icon} 공도읍 현재 ${w.temp}°C · ${w.sky}`;
+          if (w.dust) {
+            ans += `\n💨 대기질은 미세먼지(PM10) ${w.pm10} · 초미세(PM2.5) ${w.pm25} µg/m³로 "${w.dust}"이에요.`;
+          }
+        }
+      } else if (q.includes('막차') || q.includes('버스') || q.includes('4401') || q.includes('강남') || q.includes('교통')) {
+        ans = '🚌 공도~강남역 4401번 막차는 한경대 출발 22:30, 강남역 출발 23:50입니다.\n💡 만차 땐 같은 강남행 4402번이나 문정역행 4305번(공도중·롯데마트·이마트 정차)을 대안으로 타실 수 있어요.';
+        matchedPortals = ['bus'];
+      } else if (q.includes('약국') || q.includes('병원') || q.includes('심야') || q.includes('야간') || q.includes('보건소') || q.includes('접종')) {
+        ans = '💊 밤 9시~자정 안성 공공심야약국은 공도읍 [영생약국]과 시내 [1층약국(남파로 75)] 두 곳입니다.\n🏥 공도 야간진료는 삼성키즈소아과·도담소아과(평일 ~20시), 안성경옥당한의원(월~목 ~21시·주말 진료)이 있어요.';
+        matchedPortals = ['health'];
+      } else if (q.includes('안성사랑카드') || q.includes('온시민') || q.includes('혜택') || q.includes('할인')) {
+        ans = '💳 12월 안성사랑카드는 충전 시 10% 인센티브가 적용돼요.\n🎁 안성온시민에 가입하면 5,000원 마일리지 지급 및 공공체육시설·플러스샵 할인을 받고 지역화폐로 전환할 수 있습니다.';
+        matchedPortals = ['on'];
+      } else if (q.includes('도서관') || q.includes('책') || q.includes('대출')) {
+        ans = '📚 안성시 도서관 포털에서 공공도서관 6곳과 작은도서관의 도서 검색·대출 예약·휴관일을 확인할 수 있어요.';
+        matchedPortals = ['library'];
+      } else if (q.includes('체육') || q.includes('풋살') || q.includes('배드민턴') || q.includes('테니스') || q.includes('운동')) {
+        ans = '⚽ 안성시 공공체육시설 예약시스템에서 풋살장·테니스장·배드민턴장·야구장 대관을 온라인으로 바로 예약할 수 있어요.';
+        matchedPortals = ['sport', 'asimc'];
+      } else if (q.includes('일자리') || q.includes('취업') || q.includes('구인') || q.includes('채용')) {
+        ans = '💼 안성일자리센터(031-686-1753)와 공도일자리센터(031-678-3656)에서 평일 09~18시 맞춤 취업 상담과 채용 정보를 제공해요.';
+        matchedPortals = ['findjob'];
+      } else if (q.includes('배움') || q.includes('강좌') || q.includes('수강') || q.includes('청년톡톡')) {
+        ans = '🎓 안성 배움e에서 평생학습 강좌와 청년톡톡 프로그램 수강신청을 바로 할 수 있어요.';
+        matchedPortals = ['edu'];
+      } else if (q.includes('장난감') || q.includes('육아') || q.includes('어린이') || q.includes('맘카페')) {
+        ans = '🧸 공도읍사무소 1층 아이러브맘카페에서 만 5세 미만 영유아 가정 대상 장난감 무료 대여와 육아 프로그램을 운영해요.';
+        matchedPortals = ['ilovemom'];
+      } else if (q.includes('농업') || q.includes('농산물') || q.includes('농기센터')) {
+        ans = '🌾 안성시 농업기술센터 포털에서 농업인 지원사업, 교육, 병해충 및 농산물 정보를 확인할 수 있어요.';
+        matchedPortals = ['farm'];
+      } else if (q.includes('공고') || q.includes('지원') || q.includes('창업') || q.includes('대시보드')) {
+        ans = '📢 최근 안성시청 주요 공고예요:\n• 안성 청년 창업 팝업스토어 「오늘, 나도 사장님」 (12.05)\n• 관광굿즈 판매 참여업체 모집 (12.05)\n• 청년톡톡 크리스마스 프로그램 수강생 모집 (12.05)';
+        matchedPortals = ['main', 'dashboard'];
+      } else if (q.includes('축제') || q.includes('팜랜드') || q.includes('아이') || q.includes('전시') || q.includes('박물관') || q.includes('문학관') || q.includes('문화')) {
+        ans = '🎡 이번 주 안성 볼거리:\n• 안성팜랜드 「메리윈터팜」 (12.05~2.09, 12월 소인 무료 승마 / 12.25 눈썰매장 오픈)\n• 안성맞춤아트홀 <스피릿 오브 베토벤> 무료 상영 (12.09 19:30)';
+        matchedPortals = ['arthall', 'tour', 'ccas', 'museum', 'munhak'];
+      } else if (q.includes('지도') || q.includes('민원발급') || q.includes('주민센터') || q.includes('복지센터')) {
+        ans = '🗺️ 안성e지도에서 행정복지센터, 무인민원발급기 위치, 생활편의시설을 지도 위에서 바로 찾을 수 있어요.';
+        matchedPortals = ['map'];
+      } else if (q.includes('의회') || q.includes('조례')) {
+        ans = '⚖️ 안성시의회 홈페이지에서 조례·의안 검색과 본회의·위원회 회의록을 확인할 수 있어요.';
+        matchedPortals = ['council'];
+      } else {
+        ans = `🤖 "${query}"에 대한 질문이네요! 아래 공식 포털 버튼이나 아지트 안성 AI에서 최신 안성 정보를 더 자세히 확인하실 수 있어요.`;
+      }
+
+      document.querySelectorAll('[data-portal-link]').forEach(el => {
+        el.classList.toggle('active', matchedPortals.includes(el.getAttribute('data-portal-link')));
+      });
+
+      document.getElementById('aiAnswer').textContent = ans;
+      document.getElementById('aiPanel').classList.add('open');
+    }
+
+    renderFeed();
+    selectTransit('4401');
+    renderCommunity();
+    loadWeather();
+    loadFeed();
+  </script>
+</body>
+</html>
