@@ -1,0 +1,30 @@
+# 안모닷컴 · 안성의 모든 것 — robots.txt
+# 일반 검색엔진
+
+User-agent: *
+Allow: /
+
+# AI 크롤러 (GEO) — 소식 요약·생활정보 인용 허용
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://gthan74-ops.github.io/anmo-potal/sitemap.xml
