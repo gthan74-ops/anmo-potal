@@ -31,6 +31,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -46,6 +47,9 @@ TARGET_ITEMS = 16          # 피드에 싣는 최대 건수 (4건 × 1~4페이�
 MAX_PER_SOURCE = 6         # 한 수집원에서 가져오는 최대 건수
 MIN_OK_ITEMS = 8           # 이보다 적으면 비정상 실행으로 간주
 BODY_LIMIT = 600           # 모달 본문 최대 길이(글자)
+DETAIL_TIMEOUT = 12        # 상세 본문 요청 1회 제한 시간(초)
+DETAIL_WORKERS = 4         # 상세 본문 동시 요청 수(서버 부담을 낮게 유지)
+LIST_TIMEOUT = 20          # 목록 요청 1회 제한 시간(초)
 
 CAT_CITY = "시정·혜택"
 CAT_JOB = "일자리·교육"
@@ -449,7 +453,7 @@ def collect() -> tuple[list[dict], list[dict]]:
 
     for src in SOURCES:
         try:
-            page = fetch(src["list_url"])
+            page = fetch(src["list_url"], timeout=LIST_TIMEOUT)
             items = src["parse"](page)
         except Exception as exc:  # 수집원 하나가 죽어도 나머지는 계속
             log(f"[WARN] {src['name']} 목록 수집 실패: {exc}")
@@ -488,16 +492,33 @@ def collect() -> tuple[list[dict], list[dict]]:
         if not progressed:
             break
 
-    # 상세 본문 수집 (최종 선정분만)
+    # 상세 본문 수집 (최종 선정분만, 동시 요청으로 전체 시간을 줄인다)
+    detail_pages: dict[str, str] = {}
+    need_detail = [it for src, it in picked if src["needs_detail"] and is_http_url(it["url"])]
+
+    def _detail(pair: tuple[str, str]) -> tuple[str, str | None]:
+        url, title = pair
+        try:
+            return url, fetch(url, timeout=DETAIL_TIMEOUT, retries=1)
+        except Exception as exc:
+            log(f"[WARN] 본문 수집 실패 {title[:30]}… : {exc}")
+            return url, None
+
+    if need_detail:
+        started_detail = time.time()
+        with ThreadPoolExecutor(max_workers=DETAIL_WORKERS) as pool:
+            for url, page in pool.map(_detail, [(it["url"], it["title"]) for it in need_detail]):
+                if page:
+                    detail_pages[url] = page
+        log(f"[OK] 상세 본문 {len(detail_pages)}/{len(need_detail)}건 · {time.time() - started_detail:.1f}s")
+
     feed_items: list[dict] = []
     for src, it in picked:
         body = it.get("body", "")
         if src["needs_detail"] and is_http_url(it["url"]):
-            try:
-                detail = fetch(it["url"])
-                body = extract_body(detail, it["title"]) or body
-            except Exception as exc:
-                log(f"[WARN] 본문 수집 실패 {it['title'][:30]}… : {exc}")
+            page = detail_pages.get(it["url"])
+            if page:
+                body = extract_body(page, it["title"]) or body
         if not body:
             body = "자세한 내용은 원문에서 확인해 주세요."
         dept = (it.get("dept") or "").strip()
