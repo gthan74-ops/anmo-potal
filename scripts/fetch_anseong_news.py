@@ -149,9 +149,17 @@ def pick_date(row_cells: list[str]) -> str:
     return norm_date(m.group(1)) if m else ""
 
 
+# 원문 페이지가 인코딩 오류로 글자를 '?'로 깨뜨려 내려보내는 경우를 보정한다.
+TITLE_FIXES = {
+    "수면임?": "수면임대",
+}
+
+
 def clean_title(text: str) -> str:
     t = re.sub(r"\s+", " ", text).strip()
     t = t.replace("“", "‘").replace("”", "’")
+    for broken, fixed in TITLE_FIXES.items():
+        t = t.replace(broken, fixed)
     return t
 
 
