@@ -98,6 +98,8 @@ SCRIPT_RE = re.compile(r"<(script|style)\b.*?</\1>", re.S | re.I)
 def html_to_text(fragment: str) -> str:
     """HTML 조각을 줄바꿈이 살아 있는 평문으로 바꾼다."""
     s = SCRIPT_RE.sub(" ", fragment)
+    # 화면 낭독기용 숨김 텍스트(예: 새 글 배지)는 제목에 붙지 않게 뺀다
+    s = re.sub(r'(?is)<span[^>]*class="[^"]*blind[^"]*"[^>]*>.*?</span>', " ", s)
     s = re.sub(r"(?i)<br\s*/?>", "\n", s)
     s = re.sub(r"(?i)</(p|div|li|tr|h[1-6]|dd|dt|td)>", "\n", s)
     s = TAG_RE.sub("", s)
@@ -158,6 +160,7 @@ TITLE_FIXES = {
 def clean_title(text: str) -> str:
     t = re.sub(r"\s+", " ", text).strip()
     t = t.replace("“", "‘").replace("”", "’")
+    t = re.sub(r"\s*새\s*글$", "", t).strip()
     for broken, fixed in TITLE_FIXES.items():
         t = t.replace(broken, fixed)
     return t
