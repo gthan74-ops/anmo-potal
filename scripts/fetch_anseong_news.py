@@ -208,9 +208,12 @@ def extract_body(page_html: str, title: str = "") -> str:
     # 제목·메타데이터 중복 줄 정리
     lines = [ln.strip() for ln in text.split("\n")]
     lines = [ln for ln in lines if ln]
-    if title and lines:
+    if title and len(lines) > 1:
+        # 첫 줄이 제목과 사실상 같은 줄일 때만 중복으로 보고 지운다.
+        # (본문 첫 문장이 제목으로 시작하는 경우까지 지우면 본문이 통째로 사라진다)
         first = lines[0].replace(" ", "")
-        if first and (title.replace(" ", "") in first) and len(first) <= len(title) * 2 + 10:
+        key = title.replace(" ", "")
+        if first and key in first and len(first) <= len(key) + 2:
             lines = lines[1:]
     meta_re = re.compile(
         r"^(고시공고번호|등록일|담당부서|작성자|작성일|배포일|조회수?|분류|첨부)\s*[:：]"
